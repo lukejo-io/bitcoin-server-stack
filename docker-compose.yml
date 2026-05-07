@@ -1,0 +1,37 @@
+services:
+  bitcoin-knots:
+    build:
+      context: ./bitcoin-knots
+    container_name: bitcoin-knots
+    restart: unless-stopped
+    environment:
+      BITCOIN_RPC_USER: ${BITCOIN_RPC_USER}
+      BITCOIN_RPC_PASSWORD: ${BITCOIN_RPC_PASSWORD}
+    volumes:
+      - ./data/bitcoin-data:/root/.bitcoin
+    ports:
+     - "8333:8333"
+    expose:
+      - "8332"
+      - "28332"
+      - "28333"
+    networks:
+      - bitcoin-net
+
+  mariadb:
+    image: mariadb:lts-ubi9
+    container_name: bitcoin-stack-mariadb
+    restart: unless-stopped
+    environment:
+      MARIADB_ROOT_PASSWORD: ${MARIADB_ROOT_PASSWORD}
+    volumes:
+      - ./data/mempool-db:/var/lib/mysql
+    networks:
+      - bitcoin-net
+    expose:
+      - "3306"
+
+networks:
+  bitcoin-net:
+    name: bitcoin-net
+    driver: bridge
