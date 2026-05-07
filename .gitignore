@@ -1,0 +1,9 @@
+# Secrets
+.env
+
+# Real config files
+config/bitcoin.conf
+config/lightningd.conf
+
+# OS noise
+.DS_Store
