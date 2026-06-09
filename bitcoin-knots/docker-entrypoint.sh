@@ -6,6 +6,7 @@ mkdir -p /root/.bitcoin
 cat > /root/.bitcoin/bitcoin.conf <<EOF
 server=1
 txindex=1
+consensusrules=rdts
 
 rpcuser=${BITCOIN_RPC_USER}
 rpcpassword=${BITCOIN_RPC_PASSWORD}

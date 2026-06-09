@@ -2,6 +2,7 @@ services:
   bitcoin-knots:
     build:
       context: ./bitcoin-knots
+    image: bitcoin-knots
     container_name: bitcoin-knots
     restart: unless-stopped
     environment:
